@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council Verdict — Co-Founder Speed-Matching</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --ink:#1c2024; --muted:#5b6570; --line:#e4e7eb;
+    --accent:#2f6f4f; --kill:#b23b3b; --warn:#c07c1e; --commit:#2f6f4f;
+    --contrarian:#b23b3b; --first:#3457a8; --expand:#8a4fb0; --outsider:#c07c1e; --exec:#2f6f4f;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{--bg:#14171a; --card:#1c2024; --ink:#e9edf1; --muted:#9aa4ae; --line:#2c333b;}
+  }
+  :root[data-theme="dark"]{--bg:#14171a; --card:#1c2024; --ink:#e9edf1; --muted:#9aa4ae; --line:#2c333b;}
+  :root[data-theme="light"]{--bg:#f6f7f9; --card:#fff; --ink:#1c2024; --muted:#5b6570; --line:#e4e7eb;}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;padding:32px 16px}
+  .wrap{max-width:820px;margin:0 auto}
+  .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  h1{font-size:26px;margin:6px 0 4px;line-height:1.2}
+  h2{font-size:18px;margin:0 0 14px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  .verdict-banner{border-left:5px solid var(--commit);}
+  .verdict-tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.05em;
+    padding:4px 10px;border-radius:999px;margin-right:6px;margin-bottom:8px}
+  .tag-kill{background:rgba(178,59,59,.12);color:var(--kill)}
+  .tag-commit{background:rgba(47,111,79,.14);color:var(--commit)}
+  .lead{font-size:16px;font-weight:600;margin:6px 0 0}
+  h3{font-size:15px;margin:22px 0 8px;display:flex;align-items:center;gap:8px}
+  h3 .dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+  ul{margin:6px 0 6px;padding-left:20px}
+  li{margin:5px 0}
+  p{margin:8px 0}
+  .green{background:rgba(47,111,79,.07);border:1px solid rgba(47,111,79,.35);border-radius:14px;padding:22px 24px;margin-bottom:18px}
+  :root[data-theme="dark"] .green,@media (prefers-color-scheme:dark){.green{background:rgba(47,111,79,.12)}}
+  .green h2{color:var(--accent)}
+  .kv{margin:14px 0}
+  .kv .k{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .pass{color:var(--commit);font-weight:700}
+  .fail{color:var(--kill);font-weight:700}
+  .spectrum{display:flex;flex-direction:column;gap:10px;margin-top:8px}
+  .adv{display:flex;align-items:flex-start;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:10px}
+  .adv .badge{flex:0 0 auto;width:120px;font-weight:700;font-size:13px;display:flex;align-items:center;gap:7px}
+  .adv .pos{font-size:13px;color:var(--muted)}
+  .stance{font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-left:auto;align-self:center}
+  .s-kill{background:rgba(178,59,59,.12);color:var(--kill)}
+  .s-reframe{background:rgba(192,124,30,.14);color:var(--warn)}
+  .s-commit{background:rgba(47,111,79,.14);color:var(--commit)}
+  details{border:1px solid var(--line);border-radius:10px;padding:0;margin:8px 0;overflow:hidden}
+  summary{cursor:pointer;padding:12px 16px;font-weight:600;font-size:14px;list-style:none;display:flex;align-items:center;gap:9px}
+  summary::-webkit-details-marker{display:none}
+  summary .chev{margin-left:auto;color:var(--muted);transition:transform .2s}
+  details[open] summary .chev{transform:rotate(90deg)}
+  details .body{padding:0 16px 16px;font-size:14px;color:var(--ink);border-top:1px solid var(--line)}
+  .body p:first-child{margin-top:12px}
+  .footer{color:var(--muted);font-size:12px;text-align:center;margin-top:26px}
+  .miss{background:rgba(192,124,30,.08);border:1px solid rgba(192,124,30,.35);border-radius:10px;padding:14px 16px;font-size:14px}
+  code{background:var(--line);padding:1px 5px;border-radius:4px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="eyebrow">LLM Council · 5 advisors · anonymized peer review</div>
+  <h1>Co-Founder Speed-Matching for Solo Founders</h1>
+  <div class="sub">Vancouver · solo full-stack founder · stakes: 2–3 months of build time · July 15, 2026</div>
+
+  <div class="card verdict-banner">
+    <span class="verdict-tag tag-kill">KILL: the "speed app"</span>
+    <span class="verdict-tag tag-commit">COMMIT (conditional): 2-week paid concierge test</span>
+    <p class="lead">Kill SPEED as the core differentiator and any app code this month. Commit — conditionally — to a 2-week paid concierge test of the LOCAL + REAL (in-person working sessions) wedge. It's too cheap to falsify to hard-kill, too unproven to build for.</p>
+  </div>
+
+  <!-- POSITIONS -->
+  <div class="card">
+    <h2>Where the five advisors landed</h2>
+    <div class="spectrum">
+      <div class="adv">
+        <div class="badge"><span class="dot" style="background:var(--exec)"></span>Executor</div>
+        <div class="pos">Concierge <em>is</em> the MVP. Build zero software; sell a dated cohort with a Stripe link first. <strong>Unanimous "strongest response."</strong></div>
+        <span class="stance s-commit">TEST NOW</span>
+      </div>
+      <div class="adv">
+        <div class="badge"><span class="dot" style="background:var(--contrarian)"></span>Contrarian</div>
+        <div class="pos">The wait is a filter, not the pain. Vancouver liquidity is fatal; matched users churn = negative retention. It's a job, not a product.</div>
+        <span class="stance s-kill">KILL-LEAN</span>
+      </div>
+      <div class="adv">
+        <div class="badge"><span class="dot" style="background:var(--outsider)"></span>Outsider</div>
+        <div class="pos">What do I even <em>do</em> in that hour? Promise is oversold; needs constant fresh supply. "Why don't you have a co-founder yourself?"</div>
+        <span class="stance s-kill">KILL-LEAN</span>
+      </div>
+      <div class="adv">
+        <div class="badge"><span class="dot" style="background:var(--first)"></span>First Principles</div>
+        <div class="pos">Wrong frame. Not a matching product — a <strong>trust-formation</strong> product. Reframe to a recurring local "build together" cohort.</div>
+        <span class="stance s-reframe">REFRAME</span>
+      </div>
+      <div class="adv">
+        <div class="badge"><span class="dot" style="background:var(--expand)"></span>Expansionist</div>
+        <div class="pos">The match is a wedge into deal flow: scout fund, matching-as-a-service, recurring adjacencies. <strong>Unanimous "biggest blind spot."</strong></div>
+        <span class="stance s-commit">GO BIGGER</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AGREE -->
+  <div class="card">
+    <h2>Where the council agrees</h2>
+    <h3><span class="dot" style="background:var(--accent)"></span>High-confidence signals (independent convergence)</h3>
+    <ul>
+      <li><strong>Don't build the app — run the paid concierge test first.</strong> The product for cohort one is a spreadsheet + Calendly + you.</li>
+      <li><strong>"Speed" is the weakest part of the thesis.</strong> YC CFM's wait is plausibly a <em>filter</em> — faster matching may just deliver faster wrong-fits and more tire-kickers.</li>
+      <li><strong>Vancouver liquidity is the existential risk.</strong> One mid-sized city needing fresh, complementary, same-week supply — and your best users churn the moment they match.</li>
+    </ul>
+  </div>
+
+  <!-- CLASH -->
+  <div class="card">
+    <h2>Where the council clashes</h2>
+    <p><strong>Is there a business here at all?</strong> The advisors answer different questions:</p>
+    <ul>
+      <li><span style="color:var(--kill);font-weight:700">Kill-leaning:</span> a job, not a product; near-zero LTV; the founder has no co-founder himself.</li>
+      <li><span style="color:var(--warn);font-weight:700">Reframe:</span> it's trust-formation, not matching — a recurring, local, in-person "build together" environment; the app is incidental.</li>
+      <li><span style="color:var(--expand);font-weight:700">Commit-big:</span> a wedge into deal flow, scout fund, matching-as-a-service. <em>But all five reviewers flagged this as the biggest blind spot — a Series A story for a product with zero paying users. Park it.</em></li>
+    </ul>
+  </div>
+
+  <!-- BLIND SPOT -->
+  <div class="card">
+    <h2>Blind spot the peer review caught</h2>
+    <div class="miss">
+      <strong>Money collected proves DEMAND, not SUPPLY or match quality.</strong> You could collect the cash and still hold an unmatchable, one-sided pool — passing your own green-light gate while failing the actual product. Corollaries: <strong>two-sided supply asymmetry</strong> (pre-qualify both sides) and <strong>LTV inversion</strong> (a successful match removes two customers forever). This reshapes the test: gate on money <em>and</em> a deliverable, complementary pool.
+    </div>
+  </div>
+
+  <!-- GREEN LIGHT -->
+  <div class="green">
+    <h2>🟢 Green-Light Test</h2>
+    <div class="kv">
+      <div class="k">The one assumption that must be true</div>
+      <p>Vancouver produces enough <strong>complementary, quality</strong> solo founders in a single week who will <strong>pay upfront</strong> to be pushed into real, scheduled (ideally in-person) conversations — <strong>and</strong> you can actually assemble matchable pairs from who pays. <em>(Demand AND deliverable supply.)</em></p>
+    </div>
+    <div class="kv">
+      <div class="k">The 1–2 week test</div>
+      <p>Landing page + Stripe Payment Link + Tally form. Manually DM 40–60 named Vancouver founders (r/vancouvertech, Vancouver Founders Meetup / Boris Mann's list, Startup Founder 101 & Startup Grind attendee lists, TechVancouver, local Slacks/Discords, Startup Week network). Price the cohort at <strong>$75–100</strong>. Zero software — you are the matching engine.</p>
+    </div>
+    <div class="kv">
+      <div class="k">Pass threshold — money collected, never verbal interest</div>
+      <p><span class="pass">PASS:</span> ≥ <strong>8 founders pay upfront</strong> (~$600–800) in 14 days, <strong>AND</strong> the paid pool holds <strong>≥ 3 genuinely complementary pairs</strong> you could match on skills/stage/ambition. <em>Both conditions.</em></p>
+      <p><span class="fail">KILL:</span> &lt; 5 paid, <strong>OR</strong> money collected but the pool is one-sided / unmatchable.</p>
+    </div>
+    <div class="kv">
+      <div class="k">The one thing to do first</div>
+      <p>This weekend: publish a one-page site for a specific, dated Vancouver cohort with a real Stripe link, then personally DM 40–60 local founders to the button. Before any code, any AI, any scout-fund talk.</p>
+    </div>
+  </div>
+
+  <!-- FULL RESPONSES -->
+  <div class="card">
+    <h2>Full advisor responses</h2>
+
+    <details>
+      <summary><span class="dot" style="background:var(--exec)"></span>The Executor — "Concierge is the MVP; sell it before you build it"<span class="chev">›</span></summary>
+      <div class="body">
+        <p>The concierge model IS the MVP. Build zero software. <strong>Monday:</strong> buy a domain, one-page site (Framer or plain HTML on Vercel, 2 hrs) — "Meet 3 vetted Vancouver co-founders this week. Scheduled calls, no endless swiping. $40" + a Stripe Payment Link (the whole checkout). Tally application form: who you are, what you bring, stage, availability. Drive traffic to Vancouver founder Slacks/Discords, subreddits, indie hacker groups, meetup attendee DMs — eyeballs on the button, not signups.</p>
+        <p>The test: collect real money from ~10 founders in one week for a cycle that doesn't exist yet. Payment is the gate; verbal "I'd totally use this" is worthless. Then deliver manually — hand-match, send Calendly links. You're the AI. If it works, <em>then</em> automate the parts that hurt.</p>
+        <p>Threshold: 10 paid at $40 = $400 in 14 days. Below ~5 paid, the wedge isn't sharp enough. The one assumption: founders will pay upfront before trusting match quality. Test that, not the UI.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="dot" style="background:var(--contrarian)"></span>The Contrarian — "The wait isn't the pain, the scarcity is"<span class="chev">›</span></summary>
+      <div class="body">
+        <p>YC CFM's queue feels slow because good co-founders are rare and picky — not because the UX is broken. Speed just accelerates you to a "no," or a fast "yes" with the wrong person. You'd optimize the one variable that doesn't matter.</p>
+        <p>Your cold-start solve is the whole business, and it's a job, not a product. 25 hand-matched founders/week is an unpaid matchmaking concierge with a landing page. AI matching is theater until thousands of profiles. So what are you building in 2–3 months? Software nobody needs yet, for a coordination problem you could do in Airtable today.</p>
+        <p>Vancouver liquidity is fatal: filter hard and 25 founders yields ~3 viable pairs — and serious ones churn out the moment they match, so your pool is permanently the leftovers. Negative retention by design. Scheduled calls punish your best users; the wait is a filter that removes tire-kickers. Kill the app. Run three concierge cohorts manually first. If you can't fill cohort two by hand, no software saves it.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="dot" style="background:var(--first)"></span>The First Principles Thinker — "It's a trust-formation product, not a matching product"<span class="chev">›</span></summary>
+      <div class="body">
+        <p>The wait isn't friction — it's a filter, and it works. A slow reply is signal: this person is busy, has options, isn't desperate. What a solo founder needs isn't a faster inbox — it's a good co-founder, trustworthy and complementary enough to survive years. That decision <em>should</em> be slow. The bottleneck isn't "3 days vs 10" — it's that almost everyone you match with is wrong, and you can't tell until you've spent real time together.</p>
+        <p>So the frame is wrong. Matching is solved (YC, CoffeeSpace, 100k+ matches). The real job: "help me discover, in low-stakes reps, whether this person is someone I'd bet years on." Speed is the wrong variable; the right one is throughput of meaningful interaction per unit of commitment.</p>
+        <p>Reframe: not "instant matches" but a recurring, local, in-person environment where founders build small things together and discover fit through work — a Vancouver founder-house / build-night / cohort. The app is incidental. If Vancouver's ~39 groups already do this socially, ask why it hasn't produced pairings — that answer is your product.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="dot" style="background:var(--outsider)"></span>The Outsider — "What do I actually do in that hour?"<span class="chev">›</span></summary>
+      <div class="body">
+        <p>I show up Tuesday to meet a stranger an AI picked, and then... what? With dating everyone knows the script. Here, "deciding to start a company together" is enormous — nobody marries on date one. So these are just networking coffees, and "invent a company from nothing" is way oversold.</p>
+        <p>Speed is pitched as the feature, but slowness might mean serious people are rare and busy. Faster just means 3 scheduled meetings with people who weren't a fit — I've burned 3 evenings instead of ignoring 3 messages. Fast garbage is worse than slow garbage.</p>
+        <p>The unasked question: who are the 25 people, and do good ones exist in Vancouver <em>every week</em>? Good ones match, leave, and you need constant fresh high-quality supply in one mid-sized city — brutally hard. Would I pay upfront? For what — hope? And one solo dev with no business is selling "find a business partner" — why don't you have one yourself? Fix that first; it's your best proof.</p>
+      </div>
+    </details>
+
+    <details>
+      <summary><span class="dot" style="background:var(--expand)"></span>The Expansionist — "The match is a wedge into deal flow" <em>(flagged: biggest blind spot)</em><span class="chev">›</span></summary>
+      <div class="body">
+        <p>Two strangers co-creating an idea live isn't dating — it's company formation happening on your platform. You're not competing with YC Matching; you're the on-ramp to owning deal flow. If 25 founders/cycle produce 2–3 teams, you have a provenance-backed pipeline nobody else has: the compatibility data, the "they clicked" signal. That's a scout fund, an accelerator-in-a-box, pre-seed carry on teams you created.</p>
+        <p>Undervalued adjacency: matching-as-a-service. Universities (UBC/SFU), accelerators, corporate labs, hackathons all run the same broken Slack-and-spreadsheet process. White-label the synchronized-cycle engine at $2–10k/cohort — revenue this quarter, and each client feeds founders back in.</p>
+        <p>And don't stop at co-founders: the same engine matches early hires, angels, advisors, design partners, customers — recurring, higher-frequency, higher willingness to pay than once-per-founder co-founder matching. The IRL Vancouver cohort isn't a hack — it's a brand ("Founder Speed-Dating") that swipes can't buy.</p>
+        <p style="color:var(--muted);font-size:13px"><em>Council note: all five reviewers flagged this as presupposing the very liquidity and match quality that haven't been proven. Valuable later; premature now.</em></p>
+      </div>
+    </details>
+
+    <details>
+      <summary>Peer-review highlights (anonymized round)<span class="chev">›</span></summary>
+      <div class="body">
+        <p><strong>Unanimous strongest:</strong> the Executor — the only response that operationalizes the money-gate mandate into a runnable 14-day, zero-build test.</p>
+        <p><strong>Unanimous biggest blind spot:</strong> the Expansionist — a Series A narrative (scout funds, carry, licensing) for a product with zero paying users.</p>
+        <p><strong>What all five missed (the reshaping insight):</strong> money collected proves demand, not supply or match quality. A $40 × 10 pass could still be an unmatchable, one-sided pool. Reviewers added: pre-qualify both sides of the market; a "successful" match removes two customers (near-zero LTV); and consider a higher price to test seriousness. All folded into the green-light test above.</p>
+      </div>
+    </details>
+
+  </div>
+
+  <div class="footer">
+    Counciled: co-founder speed-matching product · Vancouver · 5 advisors, anonymized peer review, chairman synthesis<br>
+    Generated 2026-07-15 · landscape verified against YC CFM, CoffeeSpace, and Vancouver ecosystem data
+  </div>
+
+</div>
+</body>
+</html>
