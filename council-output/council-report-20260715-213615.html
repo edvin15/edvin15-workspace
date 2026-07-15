@@ -1,0 +1,391 @@
+<title>Council Verdict: Verified Coaching Reviews Platform</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1d23;
+    --muted: #5b6270;
+    --border: #e3e6ea;
+    --card: #f8f9fb;
+    --accent: #2f5fdb;
+    --accent-soft: #eaf0ff;
+    --green: #1f8a5f;
+    --green-soft: #eaf7f1;
+    --red: #c4392b;
+    --red-soft: #fdeeec;
+    --amber: #b8790a;
+    --amber-soft: #fdf3e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #eceef1;
+      --muted: #9aa2b1;
+      --border: #2a2e36;
+      --card: #1b1e24;
+      --accent: #7ba1ff;
+      --accent-soft: #1c2740;
+      --green: #4fd39a;
+      --green-soft: #133428;
+      --red: #ff8a7a;
+      --red-soft: #3a1f1c;
+      --amber: #e8b34e;
+      --amber-soft: #3a2c10;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161a; --fg: #eceef1; --muted: #9aa2b1; --border: #2a2e36; --card: #1b1e24;
+    --accent: #7ba1ff; --accent-soft: #1c2740; --green: #4fd39a; --green-soft: #133428;
+    --red: #ff8a7a; --red-soft: #3a1f1c; --amber: #e8b34e; --amber-soft: #3a2c10;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --fg: #1a1d23; --muted: #5b6270; --border: #e3e6ea; --card: #f8f9fb;
+    --accent: #2f5fdb; --accent-soft: #eaf0ff; --green: #1f8a5f; --green-soft: #eaf7f1;
+    --red: #c4392b; --red-soft: #fdeeec; --amber: #b8790a; --amber-soft: #fdf3e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 26px; margin: 0 0 14px; line-height: 1.3; }
+  .question-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red-soft);
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin: 20px 0 24px;
+  }
+  section { margin: 36px 0; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .card p { margin: 0 0 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.agree { border-left: 4px solid var(--green); }
+  .card.clash { border-left: 4px solid var(--amber); }
+  .card.blindspot { border-left: 4px solid var(--accent); }
+  .card.recommend {
+    background: var(--red-soft);
+    border: 1px solid var(--red);
+    border-left: 4px solid var(--red);
+  }
+  .card.first-step {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Green-light test */
+  .glt {
+    border: 2px solid var(--fg);
+    border-radius: 12px;
+    padding: 24px;
+    background: var(--card);
+  }
+  .glt h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .glt .item { margin-bottom: 18px; }
+  .glt .item:last-child { margin-bottom: 0; }
+  .pass-threshold {
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--fg);
+  }
+  .pass-threshold strong { color: var(--green); }
+  .ruled-out {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .ruled-out del { opacity: 0.7; }
+
+  /* Advisor grid */
+  .advisor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .advisor-chip {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--card);
+    text-align: center;
+  }
+  .advisor-chip .name { font-weight: 700; font-size: 13px; }
+  .advisor-chip .tag {
+    font-size: 11px;
+    margin-top: 6px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tag.strongest { background: var(--green-soft); color: var(--green); }
+  .tag.blindspot { background: var(--red-soft); color: var(--red); }
+  .tag.neutral { background: var(--border); color: var(--muted); }
+
+  /* Collapsible */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    color: var(--muted);
+    font-size: 18px;
+    font-weight: 400;
+  }
+  details[open] summary::after { content: "−"; }
+  details .content {
+    padding: 0 18px 18px;
+    color: var(--fg);
+    font-size: 14.5px;
+    white-space: pre-wrap;
+  }
+
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 60px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">LLM Council Verdict</div>
+  <h1>Should you spend 2&#8211;3 months building a verification-first review platform for $10K+ coaches?</h1>
+  <div class="question-box">
+    A solo, full-stack founder (React/Supabase/Vercel/Claude API, no active ventures) is weighing whether to build a "verified Trustpilot for high-ticket coaching" &#8212; reviews tied to proof of purchase/completion so they can't be faked by sellers or bombed by competitors. Open questions: who pays, the cold-start problem, and whether Trustpilot/Google/Reddit already cover this well enough. Cost of being wrong: 2&#8211;3 months of build time.
+  </div>
+  <div class="verdict-badge">✕ DO NOT BUILD YET &mdash; TEST FIRST</div>
+</header>
+
+<section>
+  <h2>Council Positions at a Glance</h2>
+  <div class="advisor-grid">
+    <div class="advisor-chip"><div class="name">The Contrarian</div><div class="tag neutral">cooperation &amp; legal risk</div></div>
+    <div class="advisor-chip"><div class="name">First Principles</div><div class="tag strongest">2nd strongest</div></div>
+    <div class="advisor-chip"><div class="name">The Expansionist</div><div class="tag blindspot">unanimous blind spot</div></div>
+    <div class="advisor-chip"><div class="name">The Outsider</div><div class="tag neutral">questions the analogy</div></div>
+    <div class="advisor-chip"><div class="name">The Executor</div><div class="tag strongest">strongest (4/5 votes)</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Where the Council Agrees</h2>
+  <div class="card agree">
+    <p><strong>The Executor's test is the strongest move on the table.</strong> Four of five reviewers independently named it the best answer, and the fifth (First Principles) makes the same point differently &#8212; both converge on "de-risk the unverified assumption cheaply before building anything." Don't build &#8212; go get 15&#8211;20 verified reviews by hand first.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>The Expansionist is the unanimous red flag.</strong> All five reviewers flagged the same failure mode: proposing three products (marketplace, compliance badge/API, fraud-detection licensing) for a solo founder on a self-imposed 2&#8211;3 month budget is scope fantasy, not strategy. Nobody defended it.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>The core mechanism is genuinely underspecified.</strong> The Contrarian, the Outsider, and multiple reviewers converged from different angles: "verification" assumes either coach cooperation (which selects out exactly the bad actors you're trying to expose) or buyer self-report (which is gameable) &#8212; and nobody ever specified whether verification means email receipts, LMS API access, or screenshots. That's not a detail to fill in later; it's the whole premise.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Where the Council Clashes</h2>
+  <div class="card clash">
+    <p><strong>Destination site vs. embeddable primitive.</strong> First Principles argues the review-platform <em>shape</em> is wrong entirely &#8212; the missing piece is a verification primitive that plugs into Trustpilot, sales pages, and ad creative, not a new site competing for search traffic from zero. The Executor (and the original brief) assumes the destination-site shape is fine and just needs cheap testing. Both can't be the right first test simultaneously &#8212; the council doesn't resolve this, and you should notice it.</p>
+  </div>
+  <div class="card clash">
+    <p><strong>Does the FTC angle help or hurt?</strong> The Expansionist reads FTC enforcement as tailwind &#8212; sell compliance infrastructure to coaches. Peer review flagged the inverse that no advisor considered: a solo operator publishing negative "verified" content about coaches is <em>itself</em> exposed to defamation and Consumer Review Rule disputes the moment "verified" is contested. Same regulatory fact, opposite risk reading &#8212; and the platform-liability side is more concrete and near-term for a solo founder with no legal budget.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Blind Spots the Council Caught</h2>
+  <div class="card blindspot"><p><strong>Founder-market fit was never asked.</strong> Nobody checked whether this founder has any actual access, credibility, or network inside the coaching world, or whether this is a clever mechanism in search of a market.</p></div>
+  <div class="card blindspot"><p><strong>Free substitutes were never sized.</strong> Does a buyer already deep in a coach's funnel actually go searching a neutral platform, or does Reddit/Google/"is X a scam" already fully serve this for free?</p></div>
+  <div class="card blindspot"><p><strong>The platform's own legal exposure</strong>, not just the coaches', was missed by every advisor and only caught in peer review.</p></div>
+  <div class="card blindspot"><p><strong>Moat/defensibility once the wedge works</strong> &#8212; nothing stops Trustpilot from adding a "verified completion" field itself the moment this proves valuable.</p></div>
+  <div class="card blindspot"><p><strong>The verification mechanism itself was never made concrete</strong> by any advisor &#8212; a fatal gap, since it's the entire technical premise of the business.</p></div>
+</section>
+
+<section>
+  <h2>The Recommendation</h2>
+  <div class="card recommend">
+    <p><strong>Do not spend 2&#8211;3 months building the platform.</strong> Not because the idea is bad, but because every open question you're torn on is empirically cheap to answer and currently unanswered &#8212; building now is paying the most expensive way to learn the least.</p>
+    <p>The bootcamp comp you're leaning on for reassurance is actually a caution: even in a market with a cleaner verification signal (LinkedIn enrollment, a fungible comparison-shopped product), it took SwitchUp/Course Report over a decade to become a modest lead-gen business &#8212; not a venture outcome. Coaching has a fuzzier "completion" signal, a less comparison-shopping-driven buyer, and heavier legal risk than bootcamps ever carried. That's a worse version of a business that was already only "modest" at its best.</p>
+    <p>The idea isn't dead &#8212; it's untested. Run the Executor's concierge plan, but sharpened by what peer review caught: while collecting reviews, explicitly probe (1) whether coaches will embed a third-party verified badge at all (tests the primitive-vs-destination framing), and (2) what happens when the first negative review goes up &#8212; consult a lawyer before publishing, not after a cease-and-desist.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The One Thing to Do First</h2>
+  <div class="card first-step">
+    Send 15&#8211;20 direct messages this week to real buyers of $10K+ coaching programs (Reddit, Facebook groups, X) offering to hand-collect their verified experience &#8212; proof-of-purchase screenshot plus a short interview, written up and posted with their approval on a static page. No code, no login system, no coach outreach yet.
+  </div>
+</section>
+
+<section>
+  <h2>The Green-Light Test</h2>
+  <div class="glt">
+    <div class="item">
+      <h3>The one assumption that must be true</h3>
+      <p>Real buyers of $10K+ coaching/course programs, and/or the coaches themselves, will exchange <strong>money</strong> &#8212; not just attention or opinions &#8212; for verified-review infrastructure. If not, this is a trust gap Reddit, Trustpilot, or the sales call itself already closes for free.</p>
+    </div>
+    <div class="item">
+      <h3>The test (1&#8211;2 weeks)</h3>
+      <p>Run the concierge DM campaign to collect 15&#8211;20 verified buyer write-ups. In parallel, take the resulting proof-of-concept page to 5&#8211;10 coaches and offer one of two paid asks: (a) a small paid "claim and verify your profile" fee, or (b) a paid pilot to embed a verified-badge widget on their sales page. Do not build anything beyond the static page &#8212; the test is sales calls and DMs, not software.</p>
+    </div>
+    <div class="item pass-threshold">
+      <h3 style="color:inherit;">Pass threshold</h3>
+      <p><strong>At least one coach actually pays</strong> &#8212; a deposit, a pre-order, an invoiced pilot fee, or a real charge that clears &#8212; for either the badge/embed or the claimed-profile listing, within the test window.</p>
+      <div class="ruled-out">Does <strong>not</strong> count as passing: <del>verbal enthusiasm ("this is exactly what we need")</del>, <del>sign-ups</del>, <del>waitlist emails</del>, <del>"yes I'd pay for that"</del>. If zero real dollars change hands in two weeks, the business is not validated &#8212; stop and pursue something else. Two months of unpaid engagement is not a softer version of a pass; it's a fail.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Full Advisor Responses</h2>
+  <details>
+    <summary>The Contrarian</summary>
+    <div class="content">The SwitchUp/Course Report comp isn't reassuring &#8212; it's a warning shot the founder is misreading. Those sites have run since 2013. Twelve-plus years to become modest lead-gen businesses in a comparable price bracket, not venture outcomes. If the closest analog needed over a decade of grinding to reach "sustainable niche," what exactly does a solo founder expect to have after 90 days?
+
+The real fatal flaw nobody's naming: your verification mechanism requires the cooperation of the exact people you're threatening. To verify "proof of purchase/completion" for a $10K coaching program, you either need the coach to hand you a list of buyers to invite (so the coaches with something to hide simply never join &#8212; you've solved cold-start for the reputable minority who already have 2,500 Trustpilot reviews and don't need you) or you need buyer self-report, which is trivially gameable by the same fake-review economy you claim to be defeating &#8212; a "verified" buyer can still be a paid shill who genuinely completed the program to get the badge. You haven't built a trust platform, you've built a slightly more expensive review platform.
+
+And the legal exposure is being waved away entirely. This niche is known for aggressive legal threats against critics. A solo operator with no legal budget hosting negative verified reviews about coaches who sue first and litigate the definition of "verified" is a personal liability, not a business model.
+
+Ask: what happens on day one when the first coach's lawyer emails you?</div>
+  </details>
+  <details>
+    <summary>The First Principles Thinker</summary>
+    <div class="content">The question on the table &#8212; "should I build a review platform" &#8212; is downstream of a question nobody's asked: what is actually broken when someone considers a $10K coach? It's not "there's no place to check reviews." Trustpilot, testimonials, and referrals already exist. What's broken is that none of those signals are bound to ground truth &#8212; nobody can *prove* the reviewer bought, finished, or got a result. That's the actual primitive missing from the market: verified-purchase binding, not a website.
+
+Once you see it that way, "build a destination site" is the wrong shape of solution. A destination site requires you to simultaneously solve distribution, cold-start, and trust &#8212; three hard problems stacked on top of each other, solo, in 90 days. But the verification primitive itself &#8212; "prove this reviewer bought/completed this program" &#8212; doesn't need to live on your domain at all. It could be a badge/API that plugs into existing surfaces: embedded on the coach's own sales page, appended to a Trustpilot review, attached to a testimonial screenshot. SwitchUp and Course Report only got away with being destinations because bootcamps have a decade of accreditation-reporting infrastructure to lean on; coaching has none. You'd be building the destination *and* the credentialing standard from zero.
+
+So the real first-principles move isn't "review platform vs. not" &#8212; it's: build the verification primitive first, sell it as infrastructure to whoever already owns the audience (Trustpilot, coaches themselves, affiliate networks), and only consider becoming a destination once that primitive has proven demand. That's a 2-3 week wedge to test, not a 2-3 month bet on being a new marketplace.</div>
+  </details>
+  <details>
+    <summary>The Expansionist</summary>
+    <div class="content">The bootcamp comp is actually underselling this. SwitchUp/Course Report built a real lead-gen business on $10-20K tickets. This market runs $10K-$50K+ with recurring high-ticket masterminds, and coaches already spend $3-10K/month on ads to acquire clients. A verified lead in this space is worth multiples of a bootcamp lead. If this becomes the default trust layer, the lead-gen/referral-fee model alone could dwarf the bootcamp comps &#8212; and that's before you touch subscriptions.
+
+But lead-gen is the small version of this. The bigger opportunity: this is proof infrastructure, not a review site. FTC enforcement is live and escalating &#8212; coaches running testimonial-based ads on Meta/Google need defensible, verifiable claims or they're exposed to $53K-per-violation penalties. That's not "nice to have," that's compliance spend. Sell a "Verified" badge/widget coaches embed on sales pages and in ad creative, license it, and you've got a recurring B2B SaaS layer sitting on top of the marketplace &#8212; plus you become the audit trail vendor of record if the FTC ever comes knocking on a client.
+
+Third layer: he's got Claude API in the stack already. The differentiator isn't just "verified purchase" &#8212; it's AI-powered fraud detection on income claims, screenshots, and testimonial content. That detection engine is a sellable asset on its own &#8212; license it to affiliate networks, payment processors, and ad platforms who all have the exact same fake-testimonial exposure right now and no good tooling for it.
+
+Don't build "reviews for coaching." Build the trust API for the whole info-product economy, wedge in through one bleeding vertical, expand category by category like G2 did.</div>
+  </details>
+  <details>
+    <summary>The Outsider</summary>
+    <div class="content">I've never heard of coaches selling $10K programs before reading this brief, and that's exactly the problem I want to flag: this plan is built almost entirely on one analogy &#8212; coding bootcamps &#8212; and the analogy is weaker than it looks once you poke it.
+
+Bootcamp buyers search "is [bootcamp] worth it" because the outcome is legible and comparable: did I get a job, what's the salary. SwitchUp and Course Report work as lead-gen because bootcamps are a somewhat fungible, comparison-shopped product &#8212; like picking a university. Coaching is not that. A $10K coach's buyer is usually already inside that coach's funnel (webinar, DM, sales call) before they buy. They're not doing neutral platform research the way a 22-year-old picking a bootcamp is. That changes the traffic-acquisition story completely: who is typing "is [coach name] a scam" into Google before they've already fallen for the pitch? Some people, sure. Enough to build a lead-gen business on? Unproven, and the brief has zero evidence of search volume or buyer behavior for coaching specifically &#8212; it just borrowed the bootcamp numbers.
+
+Second, as a total outsider I'd ask the dumb question nobody in the brief asks: why would a coach ever let a third party collect "verified completion" proof? Completion isn't like a bootcamp's "did you enroll" &#8212; it's fuzzy, self-reported, and the coach controls the definition of success. The bootcamp model works partly because enrollment is a clean binary fact (LinkedIn shows it). Coaching "completion" is not clean, which means the verification mechanism &#8212; the entire premise &#8212; is shakier than advertised.
+
+I'd want the founder to test buyer search behavior before writing code.</div>
+  </details>
+  <details>
+    <summary>The Executor</summary>
+    <div class="content">Cut the theorizing. The bootcamp comps already gave you the entire playbook &#8212; SwitchUp and Course Report have been running this exact model since 2013. You're not inventing anything, you're porting a proven model to an adjacent vertical. That de-risks the "will this work" question. It does not de-risk the "can you, alone, build this in 2-3 months" question, which is the only one that's actually mine to answer.
+
+Here's Monday morning: you cannot build the self-serve verification platform first. Full stop. A solo founder spending 2-3 months on auth, proof-of-purchase verification pipelines, coach dashboards, and anti-fraud tooling before a single review exists is building a warehouse before you have inventory. That's the failure mode.
+
+The actual first step is not code. It's 15-20 DMs this week to buyers of $10K+ programs (Reddit, Facebook groups, Twitter) offering to hand-collect their verified experience &#8212; screenshot of purchase, short interview, you write it up, they approve it, it goes on a static page or even a Notion/Airtable-backed site. No login system. No coach onboarding flow. No payment rails. That's a weekend, not a quarter.
+
+If you can't get 20 people to give you a verified review for free in two weeks, the platform dies regardless of how well-built it is &#8212; and you've spent 10 days finding that out, not 10 weeks. If you can, you now have proof-of-concept content to go pitch coaches on claiming their profile, and the lead-gen wedge Course Report validated becomes visible fast.
+
+Build order: manual concierge MVP now, self-serve tooling only after 50 reviews prove people will give them up. Anything else is coding in the dark.</div>
+  </details>
+</section>
+
+<section>
+  <h2>Peer Review Highlights</h2>
+  <details>
+    <summary>All 5 reviews (anonymized responses, then revealed)</summary>
+    <div class="content">Anonymization: Response A = The Executor, B = The Contrarian, C = The Outsider, D = The Expansionist, E = First Principles Thinker.
+
+REVIEWER 1 &mdash; Strongest: E (First Principles). Blind spot: D (Expansionist) proposes 3 products for a solo time-boxed founder, ignores B's cooperation objection. All missed: founder-market fit; whether Reddit/Google already satisfy "is this a scam" demand for free.
+
+REVIEWER 2 &mdash; Strongest: A (Executor) &#8212; only concrete falsifiable action. Blind spot: D never engages the actual build-or-not question, pitches scope expansion instead. All missed: FTC angle cuts both ways &#8212; the platform itself is exposed to defamation/Consumer Review Rule disputes over what "verified" means; nobody sized real demand beyond the bootcamp analogy.
+
+REVIEWER 3 &mdash; Strongest: A. Blind spot: D escalates scope for a founder with zero paying customers. All missed: opportunity cost vs. other ideas; defensibility once verification exists (Trustpilot could add this itself); possible founder-market-fit theater.
+
+REVIEWER 4 &mdash; Strongest: A. Blind spot: D ignores every named risk, pure scope fantasy. All missed: FTC angle as offense (public complaints as distribution hack); whether existing "verified screenshot" pages already make the wedge redundant; nobody merged A's cheap test with B's legal-risk check into one plan.
+
+REVIEWER 5 &mdash; Strongest: A. Blind spot: D is upside fantasy with zero engagement on cold-start/legal/verification-integrity holes. All missed: opportunity cost against founder's stated context; the actual technical verification mechanism (email receipts? LMS API? screenshots?) was never made concrete by anyone.
+
+CONSENSUS: 4/5 reviewers picked the Executor as strongest; 1 picked First Principles. All 5 independently flagged the Expansionist as the biggest blind spot.</div>
+  </details>
+</section>
+
+<footer>
+  Council convened 2026-07-15 &middot; Question: verification-first review/trust platform for $10K+ online courses and coaches &middot; 5 advisors, 5 peer reviews, 1 chairman synthesis &middot; Full transcript: council-transcript-20260715-213615.md
+</footer>
+
+</div>
