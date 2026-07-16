@@ -1,0 +1,241 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Council Report — Senior Living Placement (AI Voice Intros)</title>
+<style>
+  :root {
+    --ink: #1a1d21; --muted: #5c6470; --line: #e3e6ea; --bg: #ffffff; --panel: #f7f8fa;
+    --go: #1e8e5a; --go-bg: #e9f6f0; --nogo: #c0392b; --nogo-bg: #fdf0ee; --cond: #b7791f; --cond-bg: #fbf3e4;
+    --contrarian: #c0392b; --firstp: #4b5bd7; --expans: #1e8e5a; --outsider: #b7791f; --executor: #0f766e;
+  }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         color: var(--ink); background: var(--bg); margin: 0; line-height: 1.55; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 64px; }
+  h1 { font-size: 1.55rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.15rem; margin: 40px 0 12px; letter-spacing: -0.01em; }
+  .kicker { text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.72rem; color: var(--muted); font-weight: 600; margin-bottom: 8px; }
+  .sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 8px; }
+  .question { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 20px; margin: 20px 0 8px; font-size: 0.97rem; }
+  .verdict-banner { border-radius: 12px; padding: 22px 24px; margin: 28px 0 10px; border: 1px solid; }
+  .verdict-banner.go { background: var(--go-bg); border-color: #bfe3d2; }
+  .verdict-banner.nogo { background: var(--nogo-bg); border-color: #f0cdc7; }
+  .verdict-banner.cond { background: var(--cond-bg); border-color: #ecd9b0; }
+  .verdict-banner .big { font-size: 1.35rem; font-weight: 700; margin: 0 0 6px; }
+  .verdict-banner p { margin: 6px 0 0; font-size: 0.98rem; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 16px 0 4px; }
+  .pos { border: 1px solid var(--line); border-radius: 10px; padding: 12px 12px 10px; background: #fff; }
+  .pos .name { font-weight: 650; font-size: 0.86rem; margin-bottom: 6px; }
+  .chip { display: inline-block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em; padding: 3px 9px; border-radius: 999px; }
+  .chip.go { color: var(--go); background: var(--go-bg); }
+  .chip.nogo { color: var(--nogo); background: var(--nogo-bg); }
+  .chip.cond { color: var(--cond); background: var(--cond-bg); }
+  .pos .note { font-size: 0.78rem; color: var(--muted); margin-top: 7px; }
+  .tally { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 0.9rem; }
+  .tally b { font-weight: 650; }
+  .tally .row { margin: 4px 0; }
+  .verdict-body { border: 1px solid var(--line); border-radius: 12px; padding: 6px 24px 18px; margin-top: 14px; }
+  .verdict-body h3 { font-size: 1.02rem; margin: 22px 0 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); letter-spacing: -0.01em; }
+  .verdict-body p, .verdict-body li { font-size: 0.95rem; }
+  .verdict-body ul { padding-left: 22px; }
+  details { border: 1px solid var(--line); border-radius: 10px; margin: 10px 0; background: #fff; overflow: hidden; }
+  details summary { cursor: pointer; padding: 13px 16px; font-weight: 650; font-size: 0.94rem; list-style: none; display: flex; align-items: center; gap: 10px; }
+  details summary::-webkit-details-marker { display: none; }
+  details summary::after { content: "+"; margin-left: auto; color: var(--muted); font-weight: 400; font-size: 1.1rem; }
+  details[open] summary::after { content: "–"; }
+  details .body { padding: 2px 18px 16px; font-size: 0.93rem; border-top: 1px solid var(--line); }
+  details .body p { margin: 12px 0; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .d-contrarian { background: var(--contrarian); } .d-firstp { background: var(--firstp); }
+  .d-expans { background: var(--expans); } .d-outsider { background: var(--outsider); } .d-executor { background: var(--executor); }
+  .stance { font-size: 0.75rem; font-weight: 700; color: var(--muted); margin-left: 4px; }
+  footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem; }
+  code { background: var(--panel); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 0.85em; }
+  @media (max-width: 620px) { .grid { grid-template-columns: 1fr 1fr; } }
+</style>
+
+<div class="wrap">
+  <div class="kicker">LLM Council · July 16, 2026</div>
+  <h1>Senior Living Placement — AI Voice Curated Intros</h1>
+  <p class="sub">GO / NO-GO on a 2-week validation sprint · 5 advisors · anonymous peer review · chairman synthesis</p>
+
+  <div class="question">
+    <strong>The question.</strong> Port the Overtone/Boardy model (AI voice intake → 2-3 curated double-opt-in
+    introductions, no browsing) into senior living placement. Families complete an AI voice intake; communities pay
+    per qualified intro or per move-in, priced against the ~$4-6K/placement they already pay A Place for Mom — an
+    incumbent under Senate investigation. Solo founder, no capital, ships voice agents for a living. Decide GO/NO-GO
+    on the 2-week sprint, name the single riskiest assumption, and define the cheapest 2-week test with a pass
+    threshold in <em>money collected or completed intakes — never verbal interest</em>.
+  </div>
+
+  <div class="verdict-banner go">
+    <p class="big">Verdict: GO — on a re-scoped 2-week sprint</p>
+    <p>Not the sprint as framed. The original facility-paid funnel test could "pass" while rebuilding A Place for Mom's
+    conflict under active Senate scrutiny. The re-scope keeps the Executor's Phoenix logistics but makes <strong>family-paid
+    trust the primary gate</strong>: pass requires ≥10 stranger-completed voice intakes <strong>and</strong> ≥3 families paying a
+    <strong>non-refundable $149</strong> for the curated shortlist. Operator money (≥2 × non-refundable $250) is secondary and
+    non-gating — if families complete intakes but zero pay, it's a kill <em>even if operators pay</em>. Total exposure:
+    14 days, under $1,500.</p>
+    <p><strong>Riskiest assumption:</strong> a stressed daughter will complete a deep AI voice intake about her mother's decline
+    <em>and then pay real money for a no-browse shortlist</em>, rather than taking the first free, competent-sounding human
+    who calls back.</p>
+  </div>
+
+  <h2>How the advisors split</h2>
+  <div class="grid">
+    <div class="pos">
+      <div class="name">The Contrarian</div>
+      <span class="chip nogo">NO-GO</span>
+      <div class="note">Distribution business in a matching costume; privacy liability; Senate targets the model itself.</div>
+    </div>
+    <div class="pos">
+      <div class="name">First Principles</div>
+      <span class="chip cond">GO, RE-SCOPED</span>
+      <div class="note">NO-GO as framed. Test who pays — the revenue structure — not the intake you already know you can build.</div>
+    </div>
+    <div class="pos">
+      <div class="name">The Outsider</div>
+      <span class="chip go">GO</span>
+      <div class="note">But pointed at trust, not tech — "who pays you?" is APFM's answer; add a family-paid fee.</div>
+    </div>
+    <div class="pos">
+      <div class="name">The Executor</div>
+      <span class="chip go">GO</span>
+      <div class="note">Runnable solo in 14 days under $1,500; pilot Phoenix, not BC/WA/CA; day-by-day plan.</div>
+    </div>
+    <div class="pos">
+      <div class="name">The Expansionist</div>
+      <span class="chip go">GO</span>
+      <div class="note">Intake layer of the senior-transition economy; wounded-monopoly moment; answer-engine land grab.</div>
+    </div>
+  </div>
+
+  <div class="tally">
+    <div class="row"><b>Raw split:</b> 3 GO · 1 GO-re-scoped · 1 NO-GO</div>
+    <div class="row"><b>Riskiest assumption named:</b> 4 of 5 said <em>intake completion by a family in crisis</em>; First Principles said <em>whether anyone but the facility will pay</em> — peer review largely sided with the latter as the deeper risk.</div>
+    <div class="row"><b>Peer-review "strongest response" votes:</b> First Principles ×2 · Outsider ×2 · Executor ×1. "Biggest blind spot" votes: Expansionist ×4 · Executor ×1.</div>
+  </div>
+
+  <h2>Chairman's verdict</h2>
+  <div class="verdict-body">
+    <h3>Where the council agrees</h3>
+    <p><strong>The technology is not the question.</strong> All five advisors — including both NO-GO votes — agree the voice agent is shippable in days by this founder and needs zero validation. Any sprint that spends its 14 days proving the intake can be <em>built</em> is wasted. The sprint tests behavior and money, or it tests nothing.</p>
+    <p><strong>The riskiest assumption is on the family side, and four of five name the same one:</strong> whether a crisis-stage adult daughter, arriving cold with no brand trust, will complete a deep AI voice interview about her mother's decline. Nobody believes operator willingness is the top risk — operators already pay a vendor they hate.</p>
+    <p><strong>Facility-paid referral is APFM's disease, not its symptom.</strong> The Contrarian, the Outsider, and the First Principles Thinker each independently derived the same structural point: when facilities pay per move-in, the family becomes inventory, and "curated" collapses into "steering with extra steps." Peer review then flagged the two advisors who ignored this (the Executor and the Expansionist) for exactly that omission. Three independent derivations plus two flagged silences is the strongest convergence in the round.</p>
+    <p><strong>The Expansionist's response was unanimously rated the weakest.</strong> All four of its external reviewers named it the biggest blind spot: transition-wallet and answer-engine upside stacked on zero validated behavior, "distribution has multiple solves" asserted without naming one, and the softest pass bar offered (one refundable deposit). Notably, three advisors ranked their own anonymized response strongest; strip the self-votes and the peer endorsement concentrates on the First Principles Thinker (the payment-structure gate) and the Outsider (fusing behavior and payment into one test). The synthesis leans on those two.</p>
+    <p><strong>Everyone honors the kill discipline in intent</strong> — thresholds in completed behavior or money, one metro, under $1,500, decidable by Friday of week two. Execution of that intent was flawed, which peer review caught (below).</p>
+
+    <h3>Where the council clashes</h3>
+    <p><strong>What the sprint should test.</strong> The Executor tests the funnel and operator sales; the First Principles Thinker tests only who pays; the Outsider fuses both; the Contrarian says test nothing. Underneath is the real dispute: is facility-paid disqualified <em>a priori</em> (structure determines behavior — you'd rebuild APFM with better narration), or is it an empirical question (the Expansionist's review: run both payer arms and let collected money decide)? Reasonable advisors disagree because one side reasons from structure, the other from evidence — and only one of those can be settled in 14 days.</p>
+    <p><strong>What the wounded monopoly means.</strong> The Expansionist reads Senate investigation plus 700K families/yr as a market-clearing event that won't repeat. The Contrarian reads the same facts inverted: two decades of documented scandal <em>without</em> losing the market proves match quality doesn't win this category — distribution does. The Expansionist's rebuttal has teeth: captive demand during a channel shift (AI answer engines) is precisely when distribution reshuffles. Both readings fit the facts; only stranger behavior settles it.</p>
+    <p><strong>Voice AI for this buyer.</strong> Demographically perfect (daughters and elders prefer talking to typing) versus "the least robot-tolerant customer alive, in the one vertical where the human is the product." The Overtone comp is either validation or founder-flattering irrelevance. No data exists — which is exactly why four of five made it the riskiest assumption rather than an input.</p>
+    <p><strong>Build versus concierge.</strong> The Executor's review lands a real blow on the First Principles plan: sourcing 15 crisis families through cold elder-law attorneys in 14 days is not executable. But the First Principles critique of the Executor also lands: a plan whose pass condition is facility deposits can "pass" while the trust question goes untested. Neither plan survives intact; the synthesis takes the Executor's logistics and the First Principles money gate.</p>
+
+    <h3>Blind spots the council caught</h3>
+    <ul>
+      <li><strong>Refundable deposits are not collected money.</strong> Four of five reviews caught this independently: nearly every original threshold was refundable — a signed LOI in an escrow costume. Under the standing rule, only non-refundable payment counts. This invalidates most of the round's original pass bars.</li>
+      <li><strong>The funnel arithmetic doesn't close.</strong> APFM bids senior-living keywords to $10-30 CPC, so $600-750 buys roughly 25-60 clicks — making "10 completed 15-minute intakes" potentially arithmetically impossible via paid search alone. A miss would be a false kill. Add the ops trap: ad-account verification and fresh-Twilio-number spam labeling can eat days 1-4.</li>
+      <li><strong>The revenue event cannot occur inside the sprint.</strong> Move-ins land 30-90 days out and attribution is disputed, so every week-two threshold is a proxy. Gate 2 must be pre-committed now or a gate-1 "pass" decides nothing.</li>
+      <li><strong>Nobody mystery-shopped the incumbent.</strong> Calling three mom-and-pop agents as a family costs two hours and zero dollars. If the free human version is excellent, no threshold matters.</li>
+      <li><strong>The third-party consent problem.</strong> The intake records health disclosures about the mother — who never consented — then shares that profile with facilities. In two-party states a legal problem; everywhere a trust problem. The "voice-verified profile" is a liability until consent is designed in.</li>
+      <li><strong>The payer split is itself testable</strong> (two arms, same metro, same budget), and <strong>public state inspection data can be the curation backbone</strong> — which answers "curation is fiction at six customers" and defuses the steering charge.</li>
+      <li><strong>Voice can't verify assets</strong> — "qualified lead" must not overclaim to operators, or you re-create the attribution disputes you're selling against.</li>
+    </ul>
+
+    <h3>The recommendation</h3>
+    <p><strong>GO — on a re-scoped 2-week sprint.</strong> Not the sprint as originally framed (a facility-paid funnel test), and not a pure no-code concierge (unexecutable sourcing). The majority is GO; the dissents are, on inspection, arguments about <em>which model</em> to test — the Contrarian's best points (third-party consent, Senate hostility to commissioned referral) both cut against facility-paid and toward the family-paid design this sprint centers. Total exposure: 14 days and under $1,500. That option is worth buying.</p>
+    <p><strong>The single riskiest assumption:</strong> that a family in crisis will treat an intermediary they met an hour ago as their advocate — concretely, that a stressed daughter will complete a deep AI voice intake about her mother's decline <em>and then pay real money for a no-browse curated shortlist</em>, rather than defaulting to the first free, competent-sounding human who calls back. That compound behavior is where the majority's completion risk and the minority's who-pays risk meet, and every layer of upside stacks on it.</p>
+    <p><strong>The cheapest 2-week test.</strong> Pilot in metro Phoenix (one-party consent, disclosure-only regulation, deep independent supply — not BC/WA/CA). Days 1-3: ship the intake (Retell/Twilio; pre-warm the phone number and ad account on day 1). The intake opens with recorded-call consent, an explicit "who pays us" disclosure, and profile-sharing only with communities the family approves. Family traffic via blended cheap channels — long-tail search, caregiver Facebook groups — ~$750, to fix the CPC arithmetic; instrument intake <em>starts</em> versus <em>completions</em> so a miss attributes correctly. Shortlists are drawn from the full Phoenix market ranked on state inspection records — payment never buys inclusion; that is the anti-APFM mechanic. In parallel, the Executor's cold-call arm: 60 independent communities, $2,750 per move-in, asking for a <strong>non-refundable</strong> $250 onboarding fee credited against the first placement.</p>
+    <p><strong>Pass thresholds (non-refundable money or completed intakes only):</strong></p>
+    <ul>
+      <li><strong>Gate A (behavior):</strong> ≥10 stranger-completed full voice intakes. If fewer than ~25 intakes are even <em>started</em>, the kill files under distribution, not demand — record which, because either kills a solo, uncapitalized founder.</li>
+      <li><strong>Gate B (family money — primary):</strong> ≥3 families pay a <strong>non-refundable $149</strong> for the curated shortlist.</li>
+      <li><strong>Gate C (operator money — secondary, non-gating):</strong> ≥2 communities pay the <strong>non-refundable $250</strong> fee.</li>
+      <li><strong>Decision rule, pre-committed now:</strong> Pass = A <strong>and</strong> B. If A passes but B is zero, <strong>kill even if C passes</strong> — facility-only money means you have rebuilt APFM's conflict under active Senate scrutiny, and by the standing rule that is a kill, not a pivot. <strong>Gate 2, also pre-committed now:</strong> within 60 days, at least one family fee converts to a completed double-opt-in tour and at least one operator payment converts to a kept, undisputed placement-linked fee — otherwise the gate-1 pass is void.</li>
+    </ul>
+
+    <h3>The one thing to do first</h3>
+    <p>Before writing a line of code — today — mystery-shop the incumbents: call A Place for Mom and three mom-and-pop Phoenix placement agents as a daughter with a scripted scenario (mother with early dementia, $4,500/month, three-week timeline). Two hours, zero dollars. You will hear what the free human alternative actually delivers, whether anyone answers "who pays you?" honestly, and exactly what your $149 has to beat. If those calls reveal an excellent, trustworthy free human product, you will have found the cheapest kill in this company's history — and if they reveal the steering and spam the exposés describe, every ad, script, and pitch in the sprint gets written from that tape.</p>
+  </div>
+
+  <h2>Full advisor responses</h2>
+
+  <details>
+    <summary><span class="dot d-contrarian"></span>The Contrarian <span class="stance">· NO-GO</span></summary>
+    <div class="body">
+      <p><strong>NO-GO.</strong></p>
+      <p>The brief refutes itself and nobody's noticing. APFM carries two decades of documented scandal — Senate investigation, WaPo exposé, TCPA settlement, 15-20 spam calls a day — and <em>still</em> reaches 700K families a year. That's the market announcing that match quality doesn't win this category. A family in a 72-hour crisis takes the first competent-sounding human who calls back. This is a distribution business wearing a matching-product costume, and you're proposing to out-distribute a brand monopoly solo, with no capital, while locked out of chains, discharge planners, and care managers.</p>
+      <p>The Overtone comp is fake. Dating users are repeat, recreational, AI-curious. Your buyer is a 58-year-old daughter in a hospital corridor — one transaction, never again, the least robot-tolerant customer alive, in the one vertical where the human <em>is</em> the product (mom-and-pop agents already do curated intros with empathy and local tours). And the unnamed flaw: your intake records health disclosures about a third party — the mother, who never consented — in two-party-consent jurisdictions, then sells that profile to facilities. The "voice-verified profile" is a privacy liability, not an asset. Risk 5 finishes it: the Senate objects to commissioned referral itself; you'd build a cleaner version of the thing under investigation.</p>
+      <p><strong>Riskiest assumption:</strong> that a crisis-stage family will complete a deep AI voice interview about a parent's decline <em>and act on its intros</em>, rather than taking the first human who answers.</p>
+      <p><strong>Cheapest test (if the council overrules me):</strong> ~$750 crisis-keyword ads in one metro straight to the agent, isolating behavior from CAC. Pass only if ≥5 families complete full intakes AND accept a double-opt-in intro within 72 hours, AND ≥2 independent communities pay a $500 refundable deposit <em>before seeing any lead</em>. Signed success-fee contracts count as nothing — they're waitlist emails with signatures.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot d-firstp"></span>The First Principles Thinker <span class="stance">· NO-GO AS SCOPED / GO RE-SCOPED</span></summary>
+    <div class="body">
+      <p>You're asking the wrong question. The decision is framed as "validate an AI-voice curated-intro service," but the AI voice intake is the <em>least</em> risky component — you have production voice-agent experience; it needs zero validation. Never spend a sprint testing the thing you already know you can build.</p>
+      <p>Strip to first principles: APFM's sins are not execution failures. They are the equilibrium of its payment structure. When facilities pay per move-in, the family is inventory, not the customer — and the family transacts once while the facility is the repeat buyer, so every such marketplace drifts toward supply. Rationing to 2-3 curated intros doesn't change who you work for. Your comps dodge this: Overtone has no conflicted payer; Zoe's supply is fiduciary-regulated with verifiable records. Senior living has neither safeguard. Risk #5 isn't one risk among six — it's the whole question.</p>
+      <p><strong>1. Verdict:</strong> NO-GO on the sprint as scoped. GO on a re-scoped 2-week sprint that tests the revenue structure, not the intake.</p>
+      <p><strong>2. Riskiest assumption:</strong> that "not-APFM" as a value proposition can coexist with APFM's revenue model — i.e., that someone other than the facility will pay for placement. If only facilities pay, you are building a transparent version of a structurally conflicted model, under active Senate scrutiny.</p>
+      <p><strong>3. Cheapest test:</strong> pure concierge, no code, one metro. Source 15 families via elder-law attorneys and caregiver groups; offer a human-curated, conflict-free shortlist of 3 communities within 48 hours for a $250 upfront fee. <strong>Pass: 3+ families pay real money.</strong> If zero pay and your only fallback is facility-paid fees, that's not a pivot — by yesterday's standing rule, it's a kill.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot d-outsider"></span>The Outsider <span class="stance">· GO, POINTED AT TRUST</span></summary>
+    <div class="body">
+      <p>Reading this cold, one thing jumps out that the insider framing buries: <strong>you are proposing to rebuild the company under Senate investigation, with a friendlier voice.</strong> APFM's sin isn't bad execution — it's that facilities pay the referrer, so the referrer works for facilities while posing as the family's advocate. Your model keeps that exact payment structure. A sharp daughter will ask "who pays you?" and your answer is APFM's answer.</p>
+      <p>Worse: at solo-pilot scale, "curation" is fiction. If you sign 6-10 independent communities in one metro, your "2-3 curated intros" means routing families to whichever of your six customers fits least badly. That's not matchmaking, it's steering with extra steps — and unlike dating, this buyer doesn't want a mysterious shortlist. Placing your mother is a one-shot, guilt-laden, diligence-heavy decision. People tour, compare, verify. "No browsing" removes the thing a diligent family most wants. The Overtone comp is seductive to a founder and irrelevant to this user.</p>
+      <p><strong>1. GO</strong> on the 2-week sprint — but pointed at trust, not tech. You can ship the agent in days; that was never the question.</p>
+      <p><strong>2. Riskiest assumption:</strong> not CAC. It's that a family in crisis will complete a deep AI interview about their mother's decline with an unknown brand, then accept a no-browse shortlist drawn from facilities that pay you. If that dies, channels don't matter.</p>
+      <p><strong>3. Cheapest test:</strong> ship the intake in one metro, drive stranger traffic (small paid spend plus 2-3 attorney referrals). Pass = 10 strangers complete the full intake, AND at least 3 families pay a refundable $99-149 for the curated shortlist — family-paid, which is the only version of this an ordinary person would trust anyway. Zero paying families = the model, not the market, is the problem.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot d-executor"></span>The Executor <span class="stance">· GO</span></summary>
+    <div class="body">
+      <p>GO. This is the rare sprint where every test is runnable by one person in 14 days for under $1,500 — and you can ship the intake agent by Wednesday, so the sprint is really a funnel-and-sales test. Here's Monday morning.</p>
+      <p><strong>Days 1-3:</strong> Ship the voice intake (Retell + Twilio — you've built this before). Pilot in Phoenix, not BC: no placement license required (only fee disclosure), one-party recording consent, big independent-community supply. Do not pilot in BC/WA/CA — you'd burn the sprint on consent and licensing plumbing.</p>
+      <p><strong>Days 1-5, parallel:</strong> Build a list of 60 independent, non-chain assisted living and board-and-care communities in metro Phoenix. Write the 90-second pitch: "Voice-verified family profile — care needs, timeline, and real budget confirmed. $2,750 per move-in, roughly half of APFM. You only receive families who opted into you specifically."</p>
+      <p><strong>Days 4-14, family side:</strong> $600 on long-tail Google Ads ("assisted living for mom with dementia Phoenix cost") plus local caregiver Facebook groups, driving straight into the voice intake. No landing-page waitlist — that's banned by your own rule.</p>
+      <p><strong>Days 4-14, operator side:</strong> 15 cold calls a day. Ask for a signed agreement plus a $250 refundable deposit credited against the first placement fee.</p>
+      <p><strong>Riskiest assumption:</strong> not operator willingness — they already pay a vendor they hate; that's a phone-labor problem. It's whether a stressed adult daughter, arriving cold from an ad, completes a 15-minute AI voice conversation about her mother's decline. Zero completed intakes means zero business, and no amount of hustle routes around it.</p>
+      <p><strong>Pass thresholds:</strong> (a) ≥10 completed family intakes at ≤$75 blended CAC, and (b) ≥2 operator deposits actually collected. Miss either one — kill it, same as yesterday.</p>
+    </div>
+  </details>
+
+  <details>
+    <summary><span class="dot d-expans"></span>The Expansionist <span class="stance">· GO</span></summary>
+    <div class="body">
+      <p><strong>GO — and stop calling this a dating-app port. That framing undersells it by an order of magnitude.</strong></p>
+      <p>What everyone else will miss: this isn't a placement-referral business. It's a shot at owning the intake layer of the senior-transition economy at the exact moment the incumbent is being publicly dismembered. Wounded monopolies with 700K families/yr of demand, Senate investigations, and WaPo exposés are market-clearing events — they don't repeat.</p>
+      <p>The wedge is bigger than the $4-6K placement fee. A completed voice intake (care needs, budget, geography, personality) sits adjacent to the entire transition wallet: the parent's home sale (a $20-30K commission event attached to nearly every placement), home care, elder law, Medicaid planning, movers, hospice. Zoe Financial is the right comp precisely because Zoe grew from curated intros into the transaction layer. Same path here. And the Medicaid families APFM refuses to touch are an entire ignored segment and a trust engine no competitor can cheaply copy. The AI-answer-engine channel is an unowned land grab: APFM owns Google; nobody yet owns "ask ChatGPT where to place Mom." First cited metro-level source wins default status. Voice is demographically perfect — 55-year-old daughters and 80-year-old parents are exactly who prefer talking to typing.</p>
+      <p><strong>Riskiest assumption:</strong> not CAC — distribution has multiple solves. It's that a stressed daughter will complete a deep voice conversation with an AI about her mother's decline. Every layer of the upside stacks on that completed intake.</p>
+      <p><strong>Cheapest 2-week test:</strong> ship the agent in 3 days; spend ≤$750 in one metro (caregiver communities, 3 elder-law firms); simultaneously pitch 5 independent communities a $500 refundable deposit for first qualified intro. <strong>Pass: ≥10 stranger-completed full intakes at ≥50% completion, plus ≥1 deposit collected.</strong></p>
+    </div>
+  </details>
+
+  <h2>Peer review highlights</h2>
+  <p class="sub">Responses were anonymized (A=Executor, B=Contrarian, C=Outsider, D=Expansionist, E=First&nbsp;Principles) and each advisor reviewed all five blind.</p>
+
+  <details>
+    <summary>What the reviews converged on — and what every advisor missed</summary>
+    <div class="body">
+      <p><strong>Strongest-response votes.</strong> First Principles (E) ×2 — for refusing to test the buildable component and isolating "who pays" as the real unknown. Outsider (C) ×2 — the only response that fused the behavioral risk (stranger completes intake) and the structural risk (who pays) into one runnable test, with the sharpest line of the round: at six signed communities, "curation" is steering with extra steps. Executor (A) ×1 — the only plan runnable as written, with Phoenix site-selection dissolving licensing/consent drag.</p>
+      <p><strong>Blind-spot votes.</strong> Expansionist (D) ×4 — speculative upside (transition wallet, answer-engine land grab) stacked on zero validated behavior, weakest pass bar offered (one refundable deposit), and no engagement with the conflicted-payer problem. Executor (A) ×1 — flawless logistics whose pass condition (facility deposits) could green-light a structurally doomed model while the trust question goes untested.</p>
+      <p><strong>What all five missed (surfaced only in review):</strong></p>
+      <p>1. <strong>Refundable deposits violate the founder's own standing rule.</strong> Money the payer expects back is "verbal interest in an escrow costume." Four reviewers flagged this independently. Only a nonrefundable, upfront payment counts as money collected.</p>
+      <p>2. <strong>The funnel arithmetic may be broken before the test starts.</strong> APFM bids senior-living keywords to $15-30+ CPC; $600-750 buys ~25-60 clicks, so "≥10 completed intakes" demands an implausible click-to-completion rate — a miss would be uninterpretable (underpowered test → false kill). Add days lost to ad-account verification and new-Twilio-number spam labeling.</p>
+      <p>3. <strong>The revenue event cannot occur inside the sprint.</strong> Move-ins take 30-90 days and attribution is disputed, so every 2-week threshold is a proxy; the gate for what converts a deposit into a kept placement fee must be pre-committed now.</p>
+      <p>4. <strong>The payer split is itself testable.</strong> Facility-paid (Executor/Expansionist) vs family-paid (Outsider/First Principles) can run as two arms in the same metro on the same budget — let collected money pick the business model.</p>
+      <p>5. <strong>Nobody mystery-shopped the incumbent alternative.</strong> Calling three mom-and-pop placement agents as a family costs $0 and two hours; if the free human version is good, no threshold matters. And public state inspection/citation data could be the curation backbone — answering "curation is fiction," defusing the steering charge, and feeding the AI-answer-engine channel.</p>
+      <p>6. <strong>Sharpest single observation of the round</strong> (Contrarian, flagged by the Outsider's review): the intake records health disclosures about a third party — the parent, who never consented — and sells that profile to facilities. In two-party-consent jurisdictions the "voice-verified profile" may be a privacy liability, not an asset.</p>
+    </div>
+  </details>
+
+  <footer>
+    Counciled July 16, 2026 · 5 advisors, anonymous peer review, chairman synthesis ·
+    Full transcript: <code>council-output/council-transcript-20260716-052727.md</code> ·
+    Context: <code>senior-placement-context.md</code>
+  </footer>
+</div>
