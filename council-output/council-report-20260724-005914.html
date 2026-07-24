@@ -1,0 +1,446 @@
+<title>Council Verdict: Canadian AI Bookkeeping Service</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --fg: #1a1d23;
+    --muted: #5b6270;
+    --border: #e3e6ea;
+    --card: #f8f9fb;
+    --accent: #2f5fdb;
+    --accent-soft: #eaf0ff;
+    --green: #1f8a5f;
+    --green-soft: #eaf7f1;
+    --red: #c4392b;
+    --red-soft: #fdeeec;
+    --amber: #b8790a;
+    --amber-soft: #fdf3e2;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #14161a;
+      --fg: #eceef1;
+      --muted: #9aa2b1;
+      --border: #2a2e36;
+      --card: #1b1e24;
+      --accent: #7ba1ff;
+      --accent-soft: #1c2740;
+      --green: #4fd39a;
+      --green-soft: #133428;
+      --red: #ff8a7a;
+      --red-soft: #3a1f1c;
+      --amber: #e8b34e;
+      --amber-soft: #3a2c10;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #14161a; --fg: #eceef1; --muted: #9aa2b1; --border: #2a2e36; --card: #1b1e24;
+    --accent: #7ba1ff; --accent-soft: #1c2740; --green: #4fd39a; --green-soft: #133428;
+    --red: #ff8a7a; --red-soft: #3a1f1c; --amber: #e8b34e; --amber-soft: #3a2c10;
+  }
+  :root[data-theme="light"] {
+    --bg: #ffffff; --fg: #1a1d23; --muted: #5b6270; --border: #e3e6ea; --card: #f8f9fb;
+    --accent: #2f5fdb; --accent-soft: #eaf0ff; --green: #1f8a5f; --green-soft: #eaf7f1;
+    --red: #c4392b; --red-soft: #fdeeec; --amber: #b8790a; --amber-soft: #fdf3e2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+    line-height: 1.55;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 40px 20px 80px; }
+  header { margin-bottom: 32px; }
+  .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  h1 { font-size: 26px; margin: 0 0 14px; line-height: 1.3; }
+  .question-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: var(--muted);
+  }
+  .verdict-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--amber-soft);
+    color: var(--amber);
+    border: 1px solid var(--amber);
+    border-radius: 999px;
+    padding: 6px 16px;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    margin: 20px 0 24px;
+  }
+  section { margin: 36px 0; }
+  h2 {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    margin-bottom: 16px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 22px;
+    margin-bottom: 14px;
+  }
+  .card p { margin: 0 0 10px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card.agree { border-left: 4px solid var(--green); }
+  .card.clash { border-left: 4px solid var(--amber); }
+  .card.blindspot { border-left: 4px solid var(--accent); }
+  .card.recommend {
+    background: var(--amber-soft);
+    border: 1px solid var(--amber);
+    border-left: 4px solid var(--amber);
+  }
+  .card.first-step {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-left: 4px solid var(--accent);
+    font-size: 16px;
+    font-weight: 600;
+  }
+
+  /* Green-light test */
+  .glt {
+    border: 2px solid var(--fg);
+    border-radius: 12px;
+    padding: 24px;
+    background: var(--card);
+  }
+  .glt h3 {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin: 0 0 6px;
+  }
+  .glt .item { margin-bottom: 18px; }
+  .glt .item:last-child { margin-bottom: 0; }
+  .glt ol { margin: 8px 0 0; padding-left: 22px; }
+  .glt ol li { margin-bottom: 8px; }
+  .pass-threshold {
+    background: var(--green-soft);
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 14px 16px;
+    color: var(--fg);
+  }
+  .pass-threshold strong { color: var(--green); }
+  .ruled-out {
+    margin-top: 10px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .ruled-out del { opacity: 0.7; }
+
+  /* Advisor grid */
+  .advisor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .advisor-chip {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+    background: var(--card);
+    text-align: center;
+  }
+  .advisor-chip .name { font-weight: 700; font-size: 13px; }
+  .advisor-chip .tag {
+    font-size: 11px;
+    margin-top: 6px;
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tag.strongest { background: var(--green-soft); color: var(--green); }
+  .tag.blindspot { background: var(--red-soft); color: var(--red); }
+  .tag.neutral { background: var(--border); color: var(--muted); }
+
+  /* Collapsible */
+  details {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    background: var(--card);
+    overflow: hidden;
+  }
+  summary {
+    cursor: pointer;
+    padding: 14px 18px;
+    font-weight: 600;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary::after {
+    content: "+";
+    color: var(--muted);
+    font-size: 18px;
+    font-weight: 400;
+  }
+  details[open] summary::after { content: "−"; }
+  details .content {
+    padding: 0 18px 18px;
+    color: var(--fg);
+    font-size: 14.5px;
+    white-space: pre-wrap;
+  }
+
+  footer {
+    margin-top: 50px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  @media (max-width: 480px) {
+    .wrap { padding: 24px 14px 60px; }
+    h1 { font-size: 22px; }
+  }
+</style>
+
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">LLM Council Verdict</div>
+  <h1>Should you spend 18 months building a done-for-you AI bookkeeping service for Canadian online sellers?</h1>
+  <div class="question-box">
+    A solo, full-stack founder (React/Supabase/Vercel/Claude API, no accounting background) is weighing an AI bookkeeping service for Canadian businesses with platform payouts: AI categorizes, reconciles, and applies GST/HST/PST/QST; a Canadian CPA reviews only flagged items and signs the monthly close; $149&#8211;299/mo with an anti-Bench data-portability guarantee. Plan: months 0&#8211;4 manual proof gated on 95% auto-categorization accuracy, then productize to 100 &#8594; 500 &#8594; 1,000 customers (&#8776;$2.4M ARR) by month 18, then raise. This is the founder's second council-vetted idea in nine days &#8212; the last one was killed.
+  </div>
+  <div class="verdict-badge">&#9888; CONDITIONAL GO &mdash; REBUILD MONTHS 0&#8211;4 FIRST</div>
+</header>
+
+<section>
+  <h2>Council Positions at a Glance</h2>
+  <div class="advisor-grid">
+    <div class="advisor-chip"><div class="name">The Contrarian</div><div class="tag neutral">CPA in 30 days or kill</div></div>
+    <div class="advisor-chip"><div class="name">First Principles</div><div class="tag strongest">strongest (5/5 votes)</div></div>
+    <div class="advisor-chip"><div class="name">The Expansionist</div><div class="tag blindspot">unanimous blind spot</div></div>
+    <div class="advisor-chip"><div class="name">The Outsider</div><div class="tag neutral">who grades the grader?</div></div>
+    <div class="advisor-chip"><div class="name">The Executor</div><div class="tag strongest">runner-up (3 mentions)</div></div>
+  </div>
+  <div class="card">
+    <p>All five advisors said some form of <strong>"test it"</strong> &#8212; nobody rejected the market. But four of five independently demanded the same restructure: the money-and-CPA questions come first, and the 95% accuracy gate as written is invalid. Peer review was unanimous on both the strongest diagnosis (First Principles: "the CPA <em>is</em> the product") and the biggest blind spot (the Expansionist's upside-stacking on an uninspected foundation).</p>
+  </div>
+</section>
+
+<section>
+  <h2>Where the Council Agrees</h2>
+  <div class="card agree">
+    <p><strong>The market is real &#8212; the question that killed the coaching idea doesn't exist here.</strong> Canadian online sellers already pay $300&#8211;700/mo for exactly this job; the sales-tax complexity (GST/HST, BC/SK/MB PST, QST, marketplace-facilitator rules) is genuine and underserved. Every verdict was a version of "test it." This is a structurally better idea than the last one: demand is pre-proven by an existing paid market, and the founder's actual skills build the core asset.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>The 95% gate is broken twice over &#8212; the strongest consensus of the session.</strong> (1) The ground truth is unreliable: a founder with no bookkeeping background hand-doing books produces the very answer key the AI is graded against &#8212; "a mirror, not a gate" (Contrarian), "a student grading their own exam" (Outsider). (2) It measures the wrong variable: 95% categorization can pass while the business is dead, and it's a regression from the bar this founder set nine days ago &#8212; <em>real money collected</em>.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>The CPA is the product, not a component &#8212; and it currently doesn't exist.</strong> The trust story, the regulatory shield, and the marginal cost all hang on a person who is not named, not recruited, and not priced &#8212; and advertising "a CPA signs your close" may itself trigger provincial firm-registration/licensing rules. What the customer buys is liability absorption; this may be a regulated accounting firm with a software front-end, not a SaaS. That inverts the sequencing: CPA and regulatory structure before the AI tool, not after.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>The decisive number is review-minutes per client-month.</strong> Bench died of that number under flat pricing, and the plan never names it. Instrument it from the first close &#8212; it, not accuracy, determines whether $149&#8211;299 carries a &#8805;70% gross margin.</p>
+  </div>
+  <div class="card agree">
+    <p><strong>Buy the plumbing, build the brain.</strong> A2X / Link My Books already post Shopify/Amazon settlements into QBO/Xero with correct GST/HST mapping for ~$50/mo. Build only the categorization-confidence, flagging, and provincial sales-tax layer &#8212; that collapses half the months-4&#8211;9 scope.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Where the Council Clashes</h2>
+  <div class="card clash">
+    <p><strong>Is the crowded field validation or refutation?</strong> The Expansionist reads the landscape as a gift: incumbents validate the category, serve DIYers or the US, and leave a Canada-shaped gap that extends to the whole Commonwealth VAT belt &#8212; while Bench's collapse just orphaned 12,000 customers. The Contrarian reads the same facts as a trap: you're a thin services layer inside your competitor's product (QBO), categorization is table stakes Intuit now ships natively, and your only differentiation is a signature you can't yet legally provide. Peer review leaned Contrarian &#8212; and post-review fact-checking found QuickBooks Live's assisted tier already sold in Canada (~$59/mo), with Intuit's US full-service tier ($300+/mo) one product decision away from this exact offering. Unresolved &#8212; and note the moat question and the "then raise" question are the same question.</p>
+  </div>
+  <div class="card clash">
+    <p><strong>How much must be true before touching a customer?</strong> The Contrarian: named CPA with agreed per-close economics <em>before month 0</em> &#8212; no CPA in 30 days, kill (and he bets you can't). The Executor: evidence over prerequisites &#8212; teardown posts this week, charge from client #1, CPA LOI by month 2. The Contrarian's order protects clients from an unlicensed apprenticeship; the Executor's protects the founder from four months of prerequisite-polishing with zero demand signal. Chairman's resolution: run both tests in parallel, keep the Contrarian's 30-day CPA deadline.</p>
+  </div>
+</section>
+
+<section>
+  <h2>Blind Spots the Council Caught</h2>
+  <div class="card blindspot"><p><strong>This test has no clean exit.</strong> Kill-gates assume reversibility, but once real businesses' GST/HST filings flow through you, killing at month 4 strands clients mid-tax-year and leaves an amended-returns + E&amp;O liability tail that outlives the experiment. Wind-down protocol belongs <em>inside</em> the gate: engagement letters with exit terms, E&amp;O insurance from month 0, no filing without a licensed person in the loop.</p></div>
+  <div class="card blindspot"><p><strong>The validation lag is longer than the gate.</strong> Books are proven at year-end filing and CRA review, 12&#8211;36 months later. A 4-month gate can't observe one full cycle &#8212; month-4 accuracy is provisional, not proven.</p></div>
+  <div class="card blindspot"><p><strong>Canada has no open banking.</strong> Bank-feed reliability (Flinks/Plaid coverage gaps, scraping fragility) is the raw input to "AI reads every transaction," and nobody asked how it's reliably obtained. A plumbing dependency that can cap accuracy before the model matters.</p></div>
+  <div class="card blindspot"><p><strong>Customer mortality and onboarding cleanup.</strong> Micro e-commerce sellers churn and die at high rates, and every new client needs messy historical catch-up &#8212; the real labor sink. LTV/CAC at $149&#8211;299 was never tested by anyone.</p></div>
+  <div class="card blindspot"><p><strong>QuickBooks Live is already in Canada</strong> (verified post-review): Expert Assisted ~$59/mo today; US full-service $300&#8211;700/mo. The "Intuit only serves DIYers" premise is weaker than assumed.</p></div>
+  <div class="card blindspot"><p><strong>"Then raise" was never examined.</strong> Post-Bench, this category may be bootstrappable but not venture-backable. A $3&#8211;10M-ARR boutique that never raises is a legitimate outcome of this exact plan &#8212; treat the month-18 raise as an option, not the endpoint.</p></div>
+</section>
+
+<section>
+  <h2>The Recommendation</h2>
+  <div class="card recommend">
+    <p><strong>Proceed &#8212; but not with months 0&#8211;4 as written.</strong> This idea clears the bar the coaching platform failed: demand is pre-proven (Canadians pay 2&#8211;4x the proposed price for this exact job today), the founder's technical skills build the core asset, and the niche is a genuine gap in a well-funded field's coverage. But the plan gates on the one thing most likely to succeed anyway (AI categorization) while deferring the two things that can kill the company (CPA supply and willingness to pay) &#8212; and it has the founder grading his own homework in a domain he has never practiced, with other people's tax filings as the practice material.</p>
+    <p>Rebuild months 0&#8211;4 around the merged gate: charge real money from client #1 using the teardown as the opener; secure a named CPA with agreed per-close economics inside 30 days, including a written answer on the provincial registration/licence structure; hire a contract e-commerce bookkeeper (~$500/mo) as ground truth; instrument review-minutes per client-month from the first close; buy A2X/Link My Books instead of building reconciliation; and put E&amp;O insurance plus engagement-letter wind-down terms in place before the first filing. The 95% metric survives only as an internal instrument &#8212; graded by the contract bookkeeper, never the founder, and never as the go/no-go.</p>
+    <p><strong>One process note:</strong> two elaborate 18-month plans in nine days, both in verticals with no domain edge, is a pattern worth naming &#8212; planning is cheaper than selling, and it shows. The antidote is already in your own rulebook: money before machinery. This idea earns its green light precisely because its money test can run in weeks.</p>
+  </div>
+</section>
+
+<section>
+  <h2>The One Thing to Do First</h2>
+  <div class="card first-step">
+    This week, pitch 10 licensed Canadian CPAs (solo practitioners and small firms, ideally e-commerce-adjacent) on the exact arrangement: "AI-prepared monthly close, you review only flagged items, you sign, at $X per close." Goal: one signed LOI with a real per-close price and a written answer on which provincial registration/licence structure it requires. No CPA willing to attach their licence within 30 days = the done-for-you shape is dead as designed &#8212; fall back to selling the engine to accounting firms, or kill.
+  </div>
+</section>
+
+<section>
+  <h2>The Green-Light Test</h2>
+  <div class="glt">
+    <div class="item">
+      <h3>The assumption that must be true</h3>
+      <p>A licensed Canadian CPA will attach their licence to AI-prepared closes at a per-close price that leaves <strong>&#8805;70% gross margin at $149&#8211;299/mo</strong> &#8212; and Canadian online sellers will pay real money for the result.</p>
+    </div>
+    <div class="item">
+      <h3>The test (months 0&#8211;4 &mdash; all three, any one missing = kill)</h3>
+      <ol>
+        <li><strong>Money</strong> &#8212; &#8805;5 Canadian online sellers paying &#8805;$149/mo in real cleared charges (no free pilots; teardown offer posted week 1) by week 10.</li>
+        <li><strong>CPA</strong> &#8212; a named CPA or registered firm committed in writing (LOI with per-close fee) within 30 days, plus written confirmation of the provincial structure required to market "CPA-reviewed."</li>
+        <li><strong>Margin</strong> &#8212; measured review-minutes per client-month across &#8805;3 consecutive closes implying &#8805;70% gross margin at actual prices, with accuracy graded by the independent contract bookkeeper, not the founder.</li>
+      </ol>
+    </div>
+    <div class="item pass-threshold">
+      <h3 style="color:inherit;">Pass threshold</h3>
+      <p><strong>All three conditions by month 4.</strong> The 95% accuracy number is an internal instrument, not the gate.</p>
+      <div class="ruled-out">Does <strong>not</strong> count as passing: <del>verbal CPA interest</del>, <del>waitlists</del>, <del>free-pilot enthusiasm</del>, <del>self-graded accuracy numbers</del> &#8212; the same currency this council refused last time. Kill protocol is part of the gate: engagement letters carry wind-down terms from day one; if the gate fails, every client's filings are completed or cleanly transferred before shutdown. Budget that cost before onboarding anyone.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Full Advisor Responses</h2>
+  <details>
+    <summary>The Contrarian</summary>
+    <div class="content">The fatal flaw is in your first sentence: no accounting background. Your months-0&#8211;4 "proof" is a non-bookkeeper hand-doing books for ten real businesses and grading his own AI against his own amateur answer key. 95% accuracy scored by someone who can't tell what's correct isn't a gate &#8212; it's a mirror. Who catches *your* errors before a GST/HST return gets filed? Nobody. You're asking customers to fund your apprenticeship and pay tuition in CRA penalties.
+
+Second: the CPA who "signs the monthly close" does not exist. Not named, not recruited, not priced. That person is your entire trust story, your regulatory shield, and your marginal cost &#8212; and CPA Ontario firm registration, E&amp;O insurance, and what a licensed professional charges to absorb liability on hundreds of $149 closes are all unmodeled. If review runs $50&#8211;100 per client-month, you've rebuilt Bench's cost structure with extra steps. "Humans only review" is exactly what Bench said.
+
+Third: categorization is table stakes, not a moat. Intuit's agents already categorize, reconcile, and handle sales tax inside the very QBO file your portability pledge insists the customer owns. You're a thin services layer on your competitor's platform, and A2X maps GST/HST payouts for $50. Your differentiation is a signature you currently cannot legally provide.
+
+And the pattern: nine days after this council killed your last idea, you've chosen another vertical you've never worked in, sourced from reading about someone else's corpse. No distribution, no domain edge, no earned insight &#8212; again.
+
+To proceed: a named CPA partner with agreed per-close economics before month 0, and swap the gate for the bar you already set &#8212; ten Canadians paying real money by month 4. Can't sign the CPA in 30 days? Kill it. My bet: you can't.</div>
+  </details>
+  <details>
+    <summary>The First Principles Thinker</summary>
+    <div class="content">You're testing the wrong variable. Strip this down: what does the customer actually buy? Not categorization &#8212; they buy permission to stop thinking about compliance, plus someone to blame if the CRA calls. That's a liability-absorption business. The scarce input isn't AI accuracy (Intuit ships that natively; A2X maps GST/HST for $30/mo) &#8212; it's the CPA signature. Which is the one input you cannot personally supply. The plan treats the CPA as a component ("reviews what the AI flags"); first principles says the CPA *is* the product, and CPA Ontario's firm-registration rules mean you may be building a regulated accounting firm with a software front-end, not a SaaS. That inverts your months 0&#8211;4 priority: securing the CPA partner and the regulatory structure comes before the AI tool, not after.
+
+Second: your hard gate is a regression from your own standard. Nine days ago this council set the bar at real money collected. Now the gate is 95% auto-categorization &#8212; a technical metric that can pass while the business is dead. Accuracy is achievable; willingness to pay $149&#8211;299 when Wave sells at $149 is the open question. Worse, you have no bookkeeping background, so your manual phase conflates AI errors with your own &#8212; the error log the gate depends on is unreliable without expert ground truth.
+
+Third: the number that decides everything is human-review-minutes per client per month. Bench died because that number was too high at a flat price. Your plan never names it.
+
+Rebuilt gate: by month 4 &#8212; (1) 5&#8211;10 sellers paying real money, (2) a named, licensed CPA committed to signing closes, (3) measured review-minutes implying gross margin above ~70%. Proceed only with all three. Any one missing: kill.</div>
+  </details>
+  <details>
+    <summary>The Expansionist</summary>
+    <div class="content">Start it &#8212; and recognize the plan undersells the upside in three ways.
+
+1. The prize isn't bookkeeping &#8212; it's the financial data layer of Canadian SMBs. Once you hold bank feeds + sales channels + clean books, the adjacencies stack: T2 corporate filings ($1,000&#8211;3,000/yr each, near-pure margin on data you already possess), payroll, and working-capital referrals &#8212; e-commerce sellers are perpetually inventory-cash-starved, and lenders pay well for borrowers with verified clean books. ARPU path is $149 &#8594; $500+. So 1,000 customers isn't $2.4M ARR; it's $5&#8211;6M with attach.
+
+2. The firm partner program buried in months 14&#8211;18 may be the real company. Thousands of small Canadian firms are drowning in too-small clients; Booke AI proved firms pay for the AI layer. If direct-to-SMB grinds, you white-label the engine to firms &#8212; two shots on goal from one build. Don't treat it as a late-stage add-on; test firm appetite by month 6.
+
+3. Canada-only isn't a constraint, it's a playbook. The exact reason US players ignore Canada &#8212; GST/HST/PST/QST hairiness &#8212; means the same engine extends to UK VAT and Australian GST: the entire Commonwealth compliance belt that US-funded competitors skip. You're not building a Canadian bookkeeper; you're building the multi-jurisdiction sales-tax brain for platform sellers.
+
+Two undervalued assets in your own plan: the free teardown is a viral growth engine, not a sales tactic &#8212; "here's what your books got wrong" is inherently shareable in seller communities; productize it. And timing: Bench just orphaned 12,000 customers and poisoned proprietary ledgers, while Intuit's agents validate the category but serve DIYers, not done-for-you buyers.
+
+Kill signal from my seat: if month-4 data shows errors that don't fall as volume rises, the flywheel is fake. Must be true: accuracy compounds per customer. Everything above rides on that.</div>
+  </details>
+  <details>
+    <summary>The Outsider</summary>
+    <div class="content">Dumb questions from someone outside your world:
+
+1. Who does the books in month one? The plan says "founder does the books by hand." The brief also says: no accounting credential, no bookkeeping background. So the proof phase is you *learning bookkeeping* on ten real companies whose tax filings carry real CRA penalties. If someone said "I'll prove my new dental practice works by doing ten fillings myself," you'd stop them. What's different here?
+
+2. Who is the CPA? The entire trust pitch &#8212; "a Canadian CPA signs your close" &#8212; rests on a person who appears nowhere in the plan. Not named, not costed, not recruited, not a co-founder. And your own research says marketing that exact sentence may trigger firm-registration requirements. Your headline feature is currently both unstaffed and possibly illegal to advertise. That's not a detail; that's the product.
+
+3. Who grades the 95%? The hard gate is "AI hits 95% accuracy," scored by a founder who &#8212; see question 1 &#8212; can't yet reliably tell a right categorization from a wrong one. A student grading their own exam in a subject they haven't taken.
+
+4. Where's the money in the gate? Nine days ago this council set your bar: real money collected, not verbal interest. This plan's kill-gate is a technology metric. Are the 5&#8211;10 proof businesses *paying*? The brief never says. That silence is loud &#8212; and an 18-month, month-by-month plan produced nine days after the last idea died tells me planning is your comfort zone, not selling.
+
+5. Why would I trust cheap taxes? "Half price" on the thing that keeps the tax authority off my back reads as risk, not value.
+
+Proceed only if months 0&#8211;4 become: a named CPA committed in writing, and five businesses paying real dollars before serious code. Otherwise this is the coaching platform again &#8212; elaborate plan, zero demand evidence.</div>
+  </details>
+  <details>
+    <summary>The Executor</summary>
+    <div class="content">Yes, start &#8212; this is the rare plan you can test in six weeks for almost nothing. But months 0&#8211;4 as designed have three execution holes.
+
+One: you don't know bookkeeping. The 95% gate measures the AI against *your* hand-done books &#8212; ground truth produced by a beginner. That gate is meaningless until someone qualified grades your closes. Monday morning: hire a Canadian e-comm bookkeeper on contract, ~5 hrs/month, to check your work. $500/mo buys you a real gate. Register for CRA Represent a Client now &#8212; you can't file anything without it.
+
+Two: the teardown offer is your best validation weapon and it's parked in months 4&#8211;9. Pull it to week one. Post in Canadian Shopify/Amazon seller communities this week: "Send one month of payouts, I'll show you what your books got wrong." It's simultaneously your demand test and your client pipeline for the manual phase.
+
+Three: charge from client #1. Your own council's bar was real money collected. Five businesses paying $149/mo by week 8, or kill. Free pilots burn four months and prove nothing.
+
+Also stop planning to build what you can buy. A2X/Link My Books already post settlements into QBO/Xero with correct GST/HST mapping for ~$50/mo. Buy the plumbing; build only the categorization-and-flagging layer. That collapses half the months-4&#8211;9 build scope.
+
+Last: "a Canadian CPA signs your close" is treated as a month-9 detail. Finding a CPA willing to attach their licence at this price point &#8212; through their provincial firm-registration rules &#8212; is a core feasibility question. Get one signed LOI by month 2 or strip the claim from marketing.
+
+Concrete kill line: no five paying customers by week 8, stop.</div>
+  </details>
+</section>
+
+<section>
+  <h2>Original Question &amp; Research Framing</h2>
+  <details>
+    <summary>Raw pitch, landscape research, and framed brief given to advisors</summary>
+    <div class="content">ORIGINAL PITCH (as brought by the user):
+Done-for-you bookkeeping for Canadian businesses that sell online (test: do they get platform payouts?). Owner connects bank + Shopify/Amazon. AI reads, categorizes, reconciles every transaction and applies GST/HST/PST/QST. A Canadian CPA reviews only AI-flagged items, signs the close. Clean books + filed returns for $149&#8211;299/mo &#8212; half a human bookkeeper's price. Data lives in the customer's QuickBooks/Xero, exports in one click (anti-Bench guarantee). Plan: months 0&#8211;4 manual proof with 5&#8211;10 businesses, gate = 95%+ auto-categorization; months 4&#8211;9 productize, 100 customers via free payout-teardown; months 9&#8211;14 own the e-commerce wedge, 500 customers; months 14&#8211;18 expand to service businesses + firm partners, 1,000 customers &#8776; $2.4M ARR, raise from strength. Rules: AI does the work, humans only review; online sellers first; never lock data.
+
+LANDSCAPE RESEARCH (web search, July 2026):
+- Bench (Vancouver, ~$100M raised, ~12,000 mostly-US customers, proprietary ledger) imploded Dec 27 2024; fire-sold to Employer.com. As of April 2026: zombie state &#8212; late filings, unresponsive support, portability complaints. Failure mode: human-heavy cost structure under flat pricing.
+- US AI-bookkeeping field crowded and funded: Finaloop (e-com specialist, US-focused), Puzzle ($50M, partners with firms), Digits (sold its own bookkeeping arm 2024), Kick, Booke AI (sells to firms), Pilot (retreated upmarket $499+). Intuit shipped QBO AI agents 2025; Xero shipped JAX.
+- A2X / Link My Books already post Shopify/Amazon settlements into QBO/Xero with correct GST/HST mapping, ~$30&#8211;120/mo.
+- Canadian human bookkeeping: $300&#8211;700/mo typical; basic $200&#8211;500. Wave Advisors (Toronto, H&amp;R Block) from $149/mo. Canadian e-com specialist firms from ~$299/mo. No dominant Canadian AI-first player found.
+- Regulatory: no CPA needed to keep books or file GST/HST. But "a CPA signs your close" marketing pulls toward provincial professional regulation: CPA Ontario firm registration for public accounting services; compilations relied on by third parties may need a Public Accounting Licence; E&amp;O insurance.
+- Sales-tax complexity real and underserved: marketplace-facilitator rules, BC/SK/MB PST, QST.
+- Post-review verification: QuickBooks Live Expert Assisted sold in Canada (~$59/mo); US full-service tier $300&#8211;700/mo, Canadian availability ambiguous.
+
+FRAMED QUESTION (given verbatim to all 5 advisors):
+Should a solo, full-stack founder (no accounting credential; second idea in nine days, first was killed by this council) commit 4 months &#8212; then 18 &#8212; to this? Is the plan the right attack (segment, price, 95% gate, CPA-review model, Canada-only)? What would make you kill it now, and what must be true to proceed? Stakes: 18 months of solo runway; wrong filings create CRA penalties and E&amp;O liability; prior bar: real money collected, not verbal interest.</div>
+  </details>
+</section>
+
+<section>
+  <h2>Peer Review Highlights</h2>
+  <details>
+    <summary>All 5 reviews (anonymized responses, then revealed)</summary>
+    <div class="content">Anonymization: Response A = The Expansionist, B = The Executor, C = The Contrarian, D = The First Principles Thinker, E = The Outsider.
+
+REVIEWER 1 &mdash; Strongest: D &#8212; names the decisive economic variable (review-minutes per client-month, the number Bench died of) and reframes the product as liability absorption; its three-part gate subsumes B, C, and E. Blind spot: A &#8212; stacks upside on a foundation it never inspects; its kill signal is another technical metric. All missed: kill-gates assume a clean exit &#8212; this business has a liability tail (stranded clients mid-tax-year, amended returns, E&amp;O); also "then raise" unexamined &#8212; possibly bootstrappable but not venture-backable.
+
+REVIEWER 2 &mdash; Strongest: D (B runner-up on actionability). Blind spot: A &#8212; T2 filings deepen the regulatory exposure it never mentions. All missed: QuickBooks Live already sells done-for-you bookkeeping at comparable prices; Canada has no open banking (bank-feed ingestion unexamined); e-com SMB churn and validation-phase cash math.
+
+REVIEWER 3 &mdash; Strongest: D &#8212; the structural truth: CPA is the product, likely a regulated firm with a software front-end (B runner-up). Blind spot: A &#8212; projects $5&#8211;6M ARR without confronting no-bookkeeping-skill, no-CPA, no-unit-economics. All missed: churn and onboarding cleanup &#8212; historical catch-up is the real labor sink; LTV/CAC at $149&#8211;299 never tested.
+
+REVIEWER 4 &mdash; Strongest: D &#8212; uniquely names review-minutes per client-month; best decision instrument (B runner-up: "buy A2X, don't build"). Blind spot: A &#8212; designs the third act before act one exists. All missed: fiscal-cycle validation lag &#8212; errors surface 12&#8211;36 months later at year-end/CRA review, so a 4-month gate can't observe one full cycle; fragile bank-feed plumbing may cap accuracy before the model matters.
+
+REVIEWER 5 &mdash; Strongest: D &#8212; best diagnosis (B best checklist). Blind spot: A &#8212; "the coaching-platform mistake with better production values." All missed: customer mortality (leaky bucket nobody sized); no open banking in Canada; whether raising makes sense at all post-Bench.
+
+CONSENSUS: 5/5 reviewers picked First Principles as strongest (Executor runner-up, 3 mentions). All 5 independently flagged the Expansionist as the biggest blind spot.</div>
+  </details>
+</section>
+
+<footer>
+  Council convened 2026-07-24 &middot; Question: done-for-you AI bookkeeping service for Canadian online sellers &middot; 5 advisors, 5 peer reviews, 1 chairman synthesis &middot; This report is self-contained &mdash; a companion transcript file (council-transcript-20260724-005914.md) has the full text of every round.
+</footer>
+
+</div>
